@@ -11,7 +11,7 @@ ignorés par Git (`.tooling/`) ne font pas partie de la livraison.
 | `lintDebug` | **0 erreur**, avertissements de version Gradle uniquement |
 | `assembleDebug` | **BUILD SUCCESSFUL** ; APK `arm64-v8a` (79 373 822 o), `x86_64` (82 729 317 o), `universal` (104 193 369 o) |
 | `zipalign -c -P 16 -v 4` sur l'APK ARM64 | **OK** (alignement 16 Ko des bibliothèques natives) |
-| Émulateur Android 15 x86_64 | Installation, import MP4 local, URL HTTPS directe, publication Musique, partage et refus YouTube : **OK** |
+| Émulateur Android 15 x86_64 | Installation, import MP4 local (192 et 320 kb/s), URL HTTPS directe, publication Musique, partage et refus YouTube : **OK** |
 | Téléphone physique ARM64 | **Non testé** |
 
 Chaîne utilisée : Windows 11 (10.0.22631), JDK 17.0.21.1, Gradle 8.9, AGP
@@ -66,12 +66,26 @@ receivers non exportés. Aucune permission de stockage n'est présente.
 - Le bouton « Partager » d'une carte terminée ouvre bien le sélecteur de
   partage Android.
 
+### 4. APK final et débit 320 kb/s
+
+- L'APK `x86_64` issu de la dernière construction (règles de sauvegarde et
+  `lint.xml` inclus, empreinte SHA-256
+  `5e58a106386f9cb70d4b49e198e32d86b4972551d1567bcdb6303d964c51a449`)
+  a été réinstallé avec `adb install -r` sur l'émulateur.
+- Les deux tâches précédentes étaient toujours présentes après relance.
+- Débit sélectionné dans l'interface : **320 kb/s** (affiché « 320 kb/s »).
+- Import de `/sdcard/Download/essai_320.mp4` (même vidéo synthétique AAC).
+- Carte : `essai_320`, `Fichier local · 320 kb/s`, `Terminé`.
+- Fichier : `/sdcard/Music/MP3 Studio/essai_320.mp3`, **163 168 octets**.
+- `ffprobe` : `codec_name=mp3`, `sample_rate=44100`, `channels=2`,
+  `bit_rate=320000`, `duration=4.010680`, `title=essai_320`.
+
 ## Non couvert par cette recette
 
 - Téléphone physique ARM64, surcouches constructeur, Android 10 à 14.
   L'APK `arm64-v8a` est construit mais son code natif n'a pas été exécuté ici.
-- Autres débits (128/256/320), thème sombre, sélection multiple, formats
-  d'entrée autres que MP4/AAC et MP3.
+- Débits 128 et 256 kb/s, thème sombre, sélection multiple, formats d'entrée
+  autres que MP4/AAC et MP3.
 - Annulation en cours de conversion, reprise réseau, erreurs de téléchargement,
   limite de 512 Mo, lecture via « Lire ».
 - Validation visuelle sur un appareil avec barres système/OEM différentes.

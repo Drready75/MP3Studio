@@ -164,13 +164,13 @@ compilé n'est suivi. Le hook `pre-commit` s'active par
 - **Construction** : `assembleDebug` avec FFmpegKit Audio 8.1.9 (ABI
   `arm64-v8a` et `x86_64`).
 - **Recette réelle sur émulateur Android 15 x86_64** : import d'un MP4 AAC
-  stéréo 48 kHz, conversion en MP3 192 kb/s, publication dans
-  `Musique/MP3 Studio`, téléchargement d'une URL HTTPS directe, partage et
-  refus d'un lien YouTube. Les deux MP3 obtenus ont été contrôlés avec
-  `ffprobe` (MP3, 44,1 kHz, stéréo, 192 kb/s, titre ID3).
+  stéréo 48 kHz, conversion en MP3 192 puis 320 kb/s sur l'APK final,
+  publication dans `Musique/MP3 Studio`, téléchargement d'une URL HTTPS
+  directe, partage et refus d'un lien YouTube. Les MP3 obtenus ont été
+  contrôlés avec `ffprobe` (MP3, 44,1 kHz, stéréo, débit demandé, titre ID3).
 - **Résultat du 2026-12-20** : 17 tests JVM réussis, lint sans erreur,
   construction des trois APK. Non testés : téléphone physique ARM64, Android
-  10 à 14, autres débits, annulation, reprise réseau, lecture via « Lire ».
+  10 à 14, débits 128/256, annulation, reprise réseau, lecture via « Lire ».
   Détail des preuves et des limites :
   [`docs/VALIDATION-0.1.0.md`](docs/VALIDATION-0.1.0.md).
 
