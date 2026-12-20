@@ -1,0 +1,30 @@
+# Chaîne locale de construction (JDK, SDK, Gradle, Git portables)
+/.tooling/
+
+# Sorties Gradle / Android
+/.gradle/
+/.kotlin/
+/build/
+/app/build/
+/dist/
+local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+__pycache__/
+*.pyc
+
+# Secrets et signatures
+*.jks
+*.keystore
+keystore.properties
+*.p12
+*.pfx
+
+# IDE et système
+/.idea/
+*.iml
+.DS_Store
+Thumbs.db

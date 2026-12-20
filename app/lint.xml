@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <!--
+      Les icônes adaptatives sont volontairement dans mipmap-anydpi-v26 :
+      les placer dans mipmap-anydpi sans qualificatif fait échouer AAPT2
+      (« resource mipmap/ic_launcher not found »), même avec minSdk 29.
+    -->
+    <issue id="ObsoleteSdkInt">
+        <ignore path="src/main/res/mipmap-anydpi-v26" />
+    </issue>
+</lint>
+
